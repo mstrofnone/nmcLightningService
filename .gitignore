@@ -1,0 +1,25 @@
+# Local config — contains secrets
+config.js
+config-*.js
+!config.example.js
+
+# Keys / wallets / registrations
+keys*.json
+*-keys.json
+*.dat
+namecoin.conf*
+proofofname-*.json
+name-registration.json
+setup-output.json
+verified_nmc_nostr.json
+
+# Logs / runtime / OS junk
+logs/
+*.log
+node_modules/
+package-lock.json
+.DS_Store
+
+# Local content
+announce.txt
+*.txt.local
