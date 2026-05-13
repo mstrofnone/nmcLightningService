@@ -1,14 +1,16 @@
-# NIP-9A × Namecoin cross-link demo
+# NIP-9B × Namecoin cross-link demo
 
-Demonstrates the NIP-9A track ([nostr-protocol/nips#2331](https://github.com/nostr-protocol/nips/pull/2331)) running on a Namecoin-anchored relay, with both events signed by the same key that owns the `.bit` Namecoin name the relay enforces.
+> Slot renumber note (2026-05-14): originally written for slot `9A`; renumbered to `9B` after upstream feedback that `9a` is in use by [nostr-protocol/nips#2194](https://github.com/nostr-protocol/nips/pull/2194). The filename and script name (`NIP-9A-DEMO.md`, `publish-nip9a-rules.js`) are kept for git-history continuity.
+
+Demonstrates the NIP-9B track ([nostr-protocol/nips#2331](https://github.com/nostr-protocol/nips/pull/2331)) running on a Namecoin-anchored relay, with both events signed by the same key that owns the `.bit` Namecoin name the relay enforces.
 
 ## Why this combination is interesting
 
-- **NIP-9A** lets a community owner publish signed, machine-readable rules. Clients validate posts pre-hoc instead of waiting for moderator approval.
+- **NIP-9B** lets a community owner publish signed, machine-readable rules. Clients validate posts pre-hoc instead of waiting for moderator approval.
 - **The Namecoin track** (`relay.testls.bit`, NIP-B0..B3) anchors the relay's identity in the Namecoin blockchain — TLS pin via on-chain TLSA records, NIP-05 verification via on-chain `d/<name>` records.
-- **Together**: the same Namecoin name that vouches for the relay's TLS cert can also be asserted as the authority behind a NIP-9A community's rules. The optional `["namecoin", "<base>.bit"]` extension tag in the kind:34551 event provides the assertion; a verifier with a Namecoin RPC can confirm the binding without trusting any nostr-side index.
+- **Together**: the same Namecoin name that vouches for the relay's TLS cert can also be asserted as the authority behind a NIP-9B community's rules. The optional `["namecoin", "<base>.bit"]` extension tag in the kind:34551 event provides the assertion; a verifier with a Namecoin RPC can confirm the binding without trusting any nostr-side index.
 
-This is an **additive** layering — neither track changes for the integration. The Namecoin track ignores kind:34551 events at the wire layer (they're just normal events on the relay), and NIP-9A ignores the optional `namecoin` tag if absent.
+This is an **additive** layering — neither track changes for the integration. The Namecoin track ignores kind:34551 events at the wire layer (they're just normal events on the relay), and NIP-9B ignores the optional `namecoin` tag if absent.
 
 ## Running the demo
 
@@ -37,7 +39,7 @@ Two events, both signed by the same key:
     ["d", "demo"],
     ["name", "<base>.bit demo community"],
     ["description", "..."],
-    ["rules", "Be civil. Stay on topic. No spam. Posts subject to NIP-9A signed rules document."],
+    ["rules", "Be civil. Stay on topic. No spam. Posts subject to NIP-9B signed rules document."],
     ["p", "<owner-pubkey>", "wss://relay.testls.bit/", "moderator"],
     ["relay", "wss://relay.testls.bit/", "requests"],
     ["relay", "wss://relay.testls.bit/", "approvals"]
@@ -47,7 +49,7 @@ Two events, both signed by the same key:
 
 The freeform `rules` tag carries the human-readable summary, exactly as today.
 
-### kind:34551 — Community Rules (NIP-9A)
+### kind:34551 — Community Rules (NIP-9B)
 ```jsonc
 {
   "kind": 34551,

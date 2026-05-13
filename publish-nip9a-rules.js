@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // ============================================================================
-// NIP-9A NAMECOIN CROSS-LINK DEMO
+// NIP-9B NAMECOIN CROSS-LINK DEMO
 // ============================================================================
 // Builds and publishes a paired (kind:34550 + kind:34551) community on
-// relay.testls.bit, demonstrating the NIP-9A track and the Namecoin track
+// relay.testls.bit, demonstrating the NIP-9B track and the Namecoin track
 // working together.
 //
 // Both events are signed by the same key that owns the .bit Namecoin name
@@ -37,7 +37,7 @@ const COMMUNITY_NAME = config.nip9a?.communityName || `${config.bitName}.bit dem
 const COMMUNITY_DESC = config.nip9a?.communityDescription ||
   'A demo community on a Namecoin-anchored relay.';
 const COMMUNITY_HUMAN_RULES = config.nip9a?.humanRules ||
-  'Be civil. Stay on topic. No spam. Posts subject to NIP-9A signed rules document.';
+  'Be civil. Stay on topic. No spam. Posts subject to NIP-9B signed rules document.';
 
 const KIND_COMMUNITY = 34550;
 const KIND_RULES = 34551;
